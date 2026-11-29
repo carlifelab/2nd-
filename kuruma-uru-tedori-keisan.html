@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://carlifelab.github.io/2nd-/kuruma-uru-tedori-keisan.html">
+<meta name="description" content="車の査定額からローン残債・引取費用・手数料などを差し引き、売却後の手取り額を無料で試算。金額を入力するだけで不足額も確認できます。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="車売却の手取り額計算｜査定額・ローン残債・費用を無料試算">
+<meta property="og:description" content="査定額からローン残債や諸費用を差し引いて、車を売った後に手元に残る金額を計算します。">
+<meta property="og:url" content="https://carlifelab.github.io/2nd-/kuruma-uru-tedori-keisan.html">
+<title>車売却の手取り額計算｜査定額・ローン残債・費用を無料試算｜CarLifeLab</title>
+<style>
+:root{--navy:#142b4a;--blue:#1768d1;--ink:#202b3c;--muted:#687589;--line:#e1e6ed}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;line-height:1.8}
+header{background:linear-gradient(135deg,#142b4a,#244d78);color:white;padding:30px 18px;text-align:center}header h1{font-size:clamp(22px,5vw,30px);line-height:1.45;margin:0 auto 8px;max-width:760px}header p{margin:0;color:#dce7f5;font-size:14px}
+main{max-width:760px;margin:22px auto;padding:0 14px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;margin-bottom:15px;box-shadow:0 4px 18px #172b4d0a}h2{font-size:20px;color:var(--navy);margin:0 0 12px}p,li{font-size:14px}.lead{font-size:15px}.field{margin:14px 0}.field label{display:block;font-size:14px;font-weight:700;margin-bottom:5px}.field input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:17px}.hint{font-size:12px;color:var(--muted);margin-top:4px}.result{background:#eef5ff;border-radius:12px;padding:18px;text-align:center;margin-top:18px}.result small{display:block;color:#43536b}.amount{font-size:clamp(28px,7vw,38px);font-weight:800;color:var(--navy);margin:5px 0}.negative{color:#b42318}.btn{display:block;width:100%;border:0;border-radius:9px;background:var(--blue);color:white;font-size:16px;font-weight:700;padding:14px;margin-top:14px}.link{display:block;padding:13px;text-align:center;border-radius:9px;background:#1768d1;color:white;text-decoration:none;font-weight:700;margin:12px 0}.muted{font-size:12px;color:var(--muted)}a{color:var(--blue)}footer{text-align:center;color:#87909e;font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+<header><h1>車を売ったら、いくら手元に残る？</h1><p>査定額・ローン残債・諸費用から売却後の手取り額を無料試算</p></header>
+<main>
+<section class="card">
+<p class="lead">買取査定額がそのまま手元に入るとは限りません。ローン残債や引取費用、契約上の手数料などを差し引いて、売却後の概算額を確認しましょう。</p>
+<div class="field"><label for="price">査定額・買取額（円）</label><input id="price" type="number" min="0" step="1000" inputmode="numeric" placeholder="例：1,500,000"></div>
+<div class="field"><label for="loan">ローン残債（円）</label><input id="loan" type="number" min="0" step="1000" inputmode="numeric" value="0"></div>
+<div class="field"><label for="fee">手数料・手続き費用（円）</label><input id="fee" type="number" min="0" step="1000" inputmode="numeric" value="0"><div class="hint">契約書や見積書で請求が確認できた費用だけ入力してください。</div></div>
+<div class="field"><label for="tow">引取・レッカー費用（円）</label><input id="tow" type="number" min="0" step="1000" inputmode="numeric" value="0"></div>
+<div class="field"><label for="other">その他の差引額（円）</label><input id="other" type="number" min="0" step="1000" inputmode="numeric" value="0"></div>
+<button class="btn" type="button" id="calc">手取り額を計算する</button>
+<div class="result" aria-live="polite"><small>売却後の概算手取り額</small><div class="amount" id="result">— 円</div><div id="detail" class="muted">査定額などを入力して計算してください。</div></div>
+</section>
+<section class="card">
+<h2>計算の考え方</h2>
+<p><strong>概算手取り額 ＝ 査定額 − ローン残債 − 手数料等 − 引取費用 − その他差引額</strong></p>
+<p>計算結果がマイナスの場合は、入力した条件では不足額が発生する試算です。実際の精算方法はローン会社・買取事業者・契約内容によって異なります。</p>
+<p class="muted">このツールは入力した金額の単純計算です。税金の還付、リサイクル預託金、保険返戻金、未確定の費用は自動計算しません。該当する場合は契約先・関係機関に確認し、確定した金額だけ「その他差引額」に反映してください。</p>
+</section>
+<section class="card">
+<h2>売却前に確認したいこと</h2>
+<ul><li>査定額が実車確認後の確定金額か</li><li>ローン残債の精算方法と所有権解除の条件</li><li>引取・名義変更などの費用負担</li><li>入金日と車両引き渡し日</li><li>減額・キャンセル条件</li></ul>
+<a class="link" href="./kuruma-uru-hiyou.html">車を売るときの費用・査定料を確認する</a>
+<a class="link" href="./car-satei-simulation.html">中古車買取相場の調べ方を見る</a>
+<a class="link" href="./loan-zandai-kurumauru.html">ローン残債がある車を売る方法を見る</a>
+</section>
+<section class="card">
+<h2>動かない車・事故車・古い車の場合</h2>
+<p>通常の中古車買取と、廃車・事故車・不動車の引き取りでは、査定や引取条件が異なります。走行できない車や処分を検討している車は、引取費用・還付金・必要書類などを個別に確認しましょう。</p>
+<a class="link" href="./carnext-kaitori.html">カーネクスト｜廃車・事故車・不動車の売却ポイントを見る</a>
+<p class="muted">サービスの対象車両、対応地域、引取条件、費用は申込前に公式案内で確認してください。すべての車で費用が無料になることを保証するものではありません。</p>
+</section>
+<p class="muted">本ツールは一般的な情報提供を目的とした概算計算です。実際の受取額・契約条件を保証するものではありません。契約書、精算書、ローン会社の案内を優先してください。</p>
+</main>
+<footer>CarLifeLab<br><a href="./">トップページ</a> ・ <a href="./privacy.html">プライバシーポリシー・免責事項</a></footer>
+<script>
+(function(){
+const ids=["price","loan","fee","tow","other"];
+const yen=n=>Math.round(n).toLocaleString("ja-JP")+" 円";
+document.getElementById("calc").addEventListener("click",function(){
+ const v={};let valid=true;
+ ids.forEach(id=>{const el=document.getElementById(id);const n=el.value===""?(id==="price"?NaN:0):Number(el.value);if(!Number.isFinite(n)||n<0){valid=false;el.setAttribute("aria-invalid","true")}else{el.removeAttribute("aria-invalid");v[id]=n}});
+ if(!valid||!Number.isFinite(v.price)){document.getElementById("result").textContent="査定額を入力してください";document.getElementById("detail").textContent="金額は0以上の数値で入力してください。";return}
+ const deductions=v.loan+v.fee+v.tow+v.other;const total=v.price-deductions;const out=document.getElementById("result");out.textContent=(total<0?"不足見込み：":"")+yen(Math.abs(total));out.className="amount"+(total<0?" negative":"");
+ document.getElementById("detail").textContent="差引額合計："+yen(deductions)+" ／ 入力した金額に基づく概算です。";
+});
+})();
+</script>
+</body></html>
